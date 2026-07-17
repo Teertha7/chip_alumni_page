@@ -13,7 +13,7 @@ const alumniData = [
     github: "https://github.com/yashv373",
     graduationYear: 2027,
     company: "STMicroelectronics",
-    role: "Digital Design & Verification Intern"
+    role: "Intern, SoC Frontend IP Design & Platform Team"
   },
   {
     name: "Megh Giri",
@@ -24,7 +24,7 @@ const alumniData = [
     github: null,
     graduationYear: 2027,
     company: "Intel Corp.",
-    role: "Physical Verification Intern"
+    role: "Intern, DTP PDK team"
   },
   {
     name: "Yashraj Sakunde",
@@ -88,7 +88,7 @@ const alumniData = [
     github: null,
     graduationYear: 2027,
     company: "Intel",
-    role: "Design Verification Intern"
+    role: "Intern, IP Design Team"
   },
   {
     name: "Sourabh Alarimarad",
@@ -148,7 +148,7 @@ const alumniData = [
     github: null,
     graduationYear: 2027,
     company: "Saankhya Labs",
-    role: "Intern"
+    role: "Formal Verification Intern"
   }
 ];
 

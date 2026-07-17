@@ -39,6 +39,17 @@ const CompanyLogo = ({ companyName }) => {
   const domain = getCompanyDomain(companyName);
   const [hasError, setHasError] = useState(false);
   
+  if (companyName.toLowerCase().includes('saankhya') && !hasError) {
+    return (
+      <img
+        src="/icons/saankhya.png"
+        alt="Saankhya Labs logo"
+        className="chip-alumni-company-logo-img"
+        onError={() => setHasError(true)}
+      />
+    );
+  }
+  
   if (domain && !hasError) {
     return (
       <img
@@ -82,14 +93,55 @@ export default function AlumniCard({ member }) {
 
   return (
     <div className="chip-alumni-card">
-      {/* Avatar Container */}
-      <div className="chip-alumni-avatar-wrapper">
-        <img
-          src={image}
-          alt={`${name} Profile`}
-          className="chip-alumni-avatar"
-          loading="lazy"
-        />
+      {/* Left Column: Avatar & Socials */}
+      <div className="chip-alumni-left-col">
+        <div className="chip-alumni-avatar-wrapper">
+          <img
+            src={image}
+            alt={`${name} Profile`}
+            className="chip-alumni-avatar"
+            loading="lazy"
+          />
+        </div>
+        
+        {/* Social Link List */}
+        {(linkedin || github || instagram) && (
+          <div className="chip-alumni-socials">
+            {linkedin && (
+              <a
+                href={linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="chip-alumni-social-icon"
+                aria-label={`${name}'s LinkedIn`}
+              >
+                <LinkedInIcon />
+              </a>
+            )}
+            {github && (
+              <a
+                href={github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="chip-alumni-social-icon"
+                aria-label={`${name}'s GitHub`}
+              >
+                <GitHubIcon />
+              </a>
+            )}
+            {instagram && (
+              <a
+                href={instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="chip-alumni-social-icon"
+                aria-label={`${name}'s Instagram`}
+              >
+                <InstagramIcon />
+              </a>
+            )}
+          </div>
+        )}
       </div>
 
       {/* Details Stack */}
@@ -123,43 +175,6 @@ export default function AlumniCard({ member }) {
             )}
           </div>
         )}
-
-        {/* Social Link List */}
-        <div className="chip-alumni-socials">
-          {linkedin && (
-            <a
-              href={linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="chip-alumni-social-icon"
-              aria-label={`${name}'s LinkedIn`}
-            >
-              <LinkedInIcon />
-            </a>
-          )}
-          {github && (
-            <a
-              href={github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="chip-alumni-social-icon"
-              aria-label={`${name}'s GitHub`}
-            >
-              <GitHubIcon />
-            </a>
-          )}
-          {instagram && (
-            <a
-              href={instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="chip-alumni-social-icon"
-              aria-label={`${name}'s Instagram`}
-            >
-              <InstagramIcon />
-            </a>
-          )}
-        </div>
       </div>
     </div>
   );
