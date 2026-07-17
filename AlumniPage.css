@@ -368,25 +368,69 @@
   -webkit-box-orient: vertical;
 }
 
-/* Current company info */
-.chip-alumni-current {
-  font-size: 0.78rem;
-  color: var(--chip-alumni-text-secondary);
-  margin: 0.25rem 0 0.15rem 0;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+/* Internship info badge */
+.chip-alumni-internship {
   display: flex;
-  align-items: center;
-  gap: 0.25rem;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-top: 0.6rem;
+  padding-top: 0.6rem;
+  border-top: 1px dashed rgba(255, 255, 255, 0.08);
 }
 
-.chip-alumni-current-label {
-  color: var(--chip-alumni-accent-primary);
-  font-weight: 600;
-  font-size: 0.72rem;
+.chip-alumni-internship-label {
+  color: var(--chip-alumni-text-muted);
+  font-weight: 700;
+  font-size: 0.68rem;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+
+.chip-alumni-company-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 6px;
+  padding: 0.25rem 0.5rem;
+  width: fit-content;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.chip-alumni-company-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.chip-alumni-company-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 3px;
+  display: block;
+}
+
+.chip-alumni-company-name {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--chip-alumni-text-primary);
+  line-height: 1.2;
+}
+
+.chip-alumni-internship-role {
+  font-size: 0.76rem;
+  color: var(--chip-alumni-accent-primary);
+  font-weight: 500;
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .chip-alumni-year {

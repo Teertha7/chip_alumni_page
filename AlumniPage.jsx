@@ -11,7 +11,9 @@ const alumniData = [
     linkedin: "https://www.linkedin.com/in/yvs373/",
     instagram: "https://www.instagram.com/yzshvardhan/",
     github: "https://github.com/yashv373",
-    graduationYear: 2027
+    graduationYear: 2027,
+    company: "STMicroelectronics",
+    role: "Digital Design & Verification Intern"
   },
   {
     name: "Megh Giri",
@@ -20,7 +22,9 @@ const alumniData = [
     linkedin: "https://www.linkedin.com/in/megh-giri-aa9b9b25b/",
     instagram: "https://www.instagram.com/meghgiri_/",
     github: null,
-    graduationYear: 2027
+    graduationYear: 2027,
+    company: "Intel Corp.",
+    role: "Physical Verification Intern"
   },
   {
     name: "Yashraj Sakunde",
@@ -29,7 +33,9 @@ const alumniData = [
     linkedin: "https://www.linkedin.com/in/yashraj-sakunde-6b230122a/",
     instagram: "https://www.instagram.com/yashrajsakunde/",
     github: "https://github.com/Yashraj88888?tab=repositories",
-    graduationYear: 2027
+    graduationYear: 2027,
+    company: "Microsoft",
+    role: "Summer Intern"
   },
   {
     name: "Pearl Ramdasani",
@@ -47,7 +53,9 @@ const alumniData = [
     linkedin: "https://www.linkedin.com/in/dhruv-phalod-b75a51282",
     instagram: "https://www.instagram.com/phalod.dr_11",
     github: "https://www.github.com/D-Coder-42",
-    graduationYear: 2027
+    graduationYear: 2027,
+    company: "Fractal Analytics",
+    role: "Intern"
   },
   {
     name: "Siddharth Penumatsa",
@@ -56,7 +64,9 @@ const alumniData = [
     linkedin: "https://www.linkedin.com/in/siddharth-penumatsa-967464280",
     instagram: "https://www.instagram.com/siddharthv_07",
     github: null,
-    graduationYear: 2027
+    graduationYear: 2027,
+    company: "STMicroelectronics",
+    role: "Intern"
   },
   {
     name: "Soumya Shrivastav",
@@ -65,7 +75,9 @@ const alumniData = [
     linkedin: "https://www.linkedin.com/in/soumya-shrivastav-48a574291/",
     instagram: "https://www.instagram.com/s0.umya",
     github: null,
-    graduationYear: 2027
+    graduationYear: 2027,
+    company: "LimeChat",
+    role: "Summer Intern"
   },
   {
     name: "Aaryaa Borkar",
@@ -74,7 +86,9 @@ const alumniData = [
     linkedin: "https://www.linkedin.com/in/aaryaa-borkar-664745280/",
     instagram: "https://www.instagram.com/aaryaaborkar",
     github: null,
-    graduationYear: 2027
+    graduationYear: 2027,
+    company: "Intel",
+    role: "Design Verification Intern"
   },
   {
     name: "Sourabh Alarimarad",
@@ -92,7 +106,9 @@ const alumniData = [
     linkedin: "https://www.linkedin.com/in/krishanu-dey-976892275",
     instagram: "https://www.instagram.com/krishanu.170605",
     github: "https://github.com/krishanu-170605",
-    graduationYear: 2027
+    graduationYear: 2027,
+    company: "Marvell Technology",
+    role: "Design Verification Intern"
   },
   {
     name: "Aditanshu Sahu",
@@ -119,16 +135,20 @@ const alumniData = [
     linkedin: "https://www.linkedin.com/in/dhairya-berry-6758ab252",
     instagram: null,
     github: null,
-    graduationYear: 2027
+    graduationYear: 2027,
+    company: "Boeing",
+    role: "Intern"
   },
   {
-    name: "Amogh Thale",
+    name: "Sankarshan Haresamundaram",
     designation: "Events Head",
-    image: "profile/amogh.png",
+    image: "profile/sankarshan.png",
     linkedin: null,
     instagram: null,
     github: null,
-    graduationYear: 2027
+    graduationYear: 2027,
+    company: "Saankhya Labs",
+    role: "Intern"
   }
 ];
 

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import './AlumniPage.css';
 
 // SVG Icons for self-contained social links
@@ -19,6 +19,53 @@ const InstagramIcon = () => (
     <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
   </svg>
 );
+
+// Helper to match company domain name for Clearbit API
+const getCompanyDomain = (companyName) => {
+  const name = companyName.toLowerCase();
+  if (name.includes('intel')) return 'intel.com';
+  if (name.includes('stmicroelectronics') || name.includes('st micro')) return 'st.com';
+  if (name.includes('microsoft')) return 'microsoft.com';
+  if (name.includes('marvell')) return 'marvell.com';
+  if (name.includes('boeing')) return 'boeing.com';
+  if (name.includes('limechat')) return 'limechat.ai';
+  if (name.includes('fractal')) return 'fractal.ai';
+  if (name.includes('saankhya')) return 'saankhyalabs.com';
+  return null;
+};
+
+// Custom dynamic image loader from Google Favicon API (Adblocker safe)
+const CompanyLogo = ({ companyName }) => {
+  const domain = getCompanyDomain(companyName);
+  const [hasError, setHasError] = useState(false);
+  
+  if (domain && !hasError) {
+    return (
+      <img
+        src={`https://www.google.com/s2/favicons?domain=${domain}&sz=64`}
+        alt={`${companyName} logo`}
+        className="chip-alumni-company-logo-img"
+        onError={() => setHasError(true)}
+      />
+    );
+  }
+  
+  // Generic Tech Chip Icon fallback
+  return (
+    <svg viewBox="0 0 24 24" fill="none" width="16" height="16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ display: 'block', color: 'var(--chip-alumni-accent-primary)' }}>
+      <rect x="4" y="4" width="16" height="16" rx="2" ry="2" />
+      <rect x="9" y="9" width="6" height="6" />
+      <line x1="9" y1="1" x2="9" y2="4" />
+      <line x1="15" y1="1" x2="15" y2="4" />
+      <line x1="9" y1="20" x2="9" y2="23" />
+      <line x1="15" y1="20" x2="15" y2="23" />
+      <line x1="20" y1="9" x2="23" y2="9" />
+      <line x1="20" y1="15" x2="23" y2="15" />
+      <line x1="1" y1="9" x2="4" y2="9" />
+      <line x1="1" y1="15" x2="4" y2="15" />
+    </svg>
+  );
+};
 
 export default function AlumniCard({ member }) {
   const {
@@ -59,14 +106,21 @@ export default function AlumniCard({ member }) {
           Class of {graduationYear}
         </span>
 
-        {/* Conditional Company / Role render */}
+        {/* Conditional Internship Badge render */}
         {company && (
-          <div className="chip-alumni-current" title={`${role ? role : 'Alumni'} at ${company}`}>
-            <span className="chip-alumni-current-label">Now:</span>{' '}
-            <span>
-              {role ? `${role} @ ` : ''}
-              {company}
-            </span>
+          <div className="chip-alumni-internship">
+            <span className="chip-alumni-internship-label">Internship</span>
+            <div className="chip-alumni-company-badge" title={`${role ? role : 'Intern'} at ${company}`}>
+              <span className="chip-alumni-company-logo">
+                <CompanyLogo companyName={company} />
+              </span>
+              <span className="chip-alumni-company-name">{company}</span>
+            </div>
+            {role && (
+              <span className="chip-alumni-internship-role" title={role}>
+                {role}
+              </span>
+            )}
           </div>
         )}
 
